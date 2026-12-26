@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="https://trinkle23897.github.io/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="n+e&#39;s blog" href="https://trinkle23897.github.io/feed.xml">
+  <title>__TITLE__</title>
+  <link rel="canonical" href="__URL__">
+__META__
+  <script>
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try { theme = localStorage.getItem('theme') || localStorage.getItem('learning_beyond_gradient_theme_v1') || theme } catch {}
+    document.documentElement.dataset.theme = theme
+  </script>
+  <style>
+:root {
+  --paper: #fff;
+  --ink: #20252b;
+  --body: #434b54;
+  --muted: #68737d;
+  --faint: #e9edef;
+  --wash: #f4f7f8;
+  --accent: #356982;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #181c21;
+  --ink: #f1f3f4;
+  --body: #d6dadd;
+  --muted: #a0abb5;
+  --faint: #31373e;
+  --wash: #232a31;
+  --accent: #91c8df;
+}
+* { box-sizing: border-box }
+html { scrollbar-gutter: stable; text-autospace: normal }
+body {
+  --measure: 42rem;
+  margin: auto;
+  width: min(var(--measure), 100% - 3rem);
+  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+h1, h2, h3, h4, h5, p, ul, figure { margin: 0 }
+h1, h2, h3 { font-weight: 600; text-wrap: pretty }
+ul { list-style: none; padding: 0 }
+a { color: inherit; text-decoration: none; text-underline-offset: .22em }
+a:hover, button:hover, [aria-current] { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+:target { scroll-margin-top: 2rem }
+button, input { font: inherit; color: inherit; background: none; padding: 0; border: 0 }
+button { display: grid; place-items: center; min-width: 2.5rem; min-height: 2.75rem; cursor: pointer }
+.skip { position: absolute; top: -5rem; padding: .5rem; background: var(--paper) }
+.skip:focus { top: 0 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+time { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 0 1.5rem;
+  border-bottom: 1px solid var(--faint);
+}
+.brand {
+  font: bold 1.95rem/1.2 Courier, "Courier New", monospace;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+.brand:hover { color: var(--ink) }
+.site-nav { display: flex; align-items: center; color: var(--body); margin-right: -.8rem }
+.site-nav > * { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50% }
+.site-nav svg { width: 1.15rem; height: 1.15rem }
+.site-nav > :is(:hover, [aria-current]) { background: var(--wash) }
+:root:not([data-theme]) .site-nav button, :root:not([data-theme=dark]) .sun, [data-theme=dark] .moon { display: none }
+
+/* Post lists */
+.posts { padding-block: 3rem }
+.posts > li + li { margin-top: 3.75rem }
+.entry { display: block }
+.posts h2 { font-size: 1.25rem; line-height: 1.5 }
+.posts p, .post-head p { margin-top: .5rem; color: var(--body); line-height: 1.75; text-wrap: pretty }
+.meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .75rem; color: var(--muted); font-size: .8125rem }
+.meta a { color: var(--accent) }
+.meta a:hover { text-decoration: underline }
+.meta > * + *::before { content: "·"; margin-right: .75rem; color: var(--muted) }
+.archive { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; padding: 1.5rem 0 }
+.archive + .archive { border-top: 1px solid var(--faint) }
+.archive h2 { font-size: 1.35rem }
+.archive time { font-size: .875rem }
+.archive li { display: flex; gap: 1.7rem; align-items: baseline; padding: .45rem 0 }
+.topics { display: flex; flex-wrap: wrap; gap: 1.7rem; padding: 1.4rem 0; border-bottom: 1px solid var(--faint) }
+.topics span { color: var(--muted); font: .8em var(--mono) }
+.missing { margin: 5rem auto; text-align: center }
+.missing h1 { font-size: 4rem }
+.missing a { color: var(--accent) }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.3rem;
+  font-size: .84rem;
+  color: var(--muted);
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--faint);
+}
+footer a:last-child { margin-left: auto }
+footer .views:not([hidden]) { display: block; margin-top: .25rem }
+
+/* Reading */
+.post-head { margin: 3rem 0 }
+h1 { font-size: clamp(1.7rem, 4vw, 2rem); line-height: 1.4; text-wrap: balance }
+.post-head p { font-size: 1.05rem }
+.prose { color: var(--body); font-size: 1.0625rem; line-height: 1.95; overflow-wrap: anywhere }
+.prose > * { margin-block: 1.25em }
+.prose > :first-child { margin-top: 0 }
+.prose :is(h2,h3,h4,h5) { margin: 1.85em 0 .7em; line-height: 1.5; color: var(--ink) }
+.prose h2 { font-size: 1.45em }
+.prose h3 { font-size: 1.2em }
+.prose h4 { font-size: 1.08em }
+.prose h5 { font-size: 1em }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px }
+.prose a:hover { text-decoration-thickness: 2px }
+.prose strong { color: var(--ink) }
+.prose ul, .prose ol { padding-left: 1.6em }
+.prose ul { list-style: disc }
+.prose li { margin-block: .4em }
+.prose hr { width: 20%; margin: 2.5em auto; border: 0; border-top: 1px solid var(--faint) }
+.prose blockquote { margin-inline: 0; border-left: 2px solid var(--faint); padding-left: 1em; color: var(--muted) }
+.prose figure { margin-block: 1.7em }
+.prose img { display: block; max-width: 100%; height: auto; margin: auto; border-radius: .25rem; cursor: zoom-in }
+.prose figcaption { margin-top: .75em; text-align: center; color: var(--muted); font-size: .84em }
+.prose code { font: .88em/1.7 var(--mono) }
+.prose :not(pre) > code { background: var(--wash); border-radius: 4px; padding: .13em .32em }
+.prose pre, .prose table, .katex:has([display=block]) { display: block; overflow-x: auto; line-height: 1.65 }
+.prose pre { padding: 1rem 1.25rem; border-radius: .4rem; background: var(--wash); tab-size: 4 }
+.prose pre.highlight { background: #282a36; color: #f8f8f2 }
+.prose pre > code:not([data-lang]) { white-space: pre-wrap; font-family: var(--sans) }
+.prose table { font-size: .9em; border-collapse: collapse; overflow-wrap: normal }
+.prose :is(th, td) { text-align: left; padding: .6em 1em; border-bottom: 1px solid var(--faint) }
+.prose th { background: var(--wash) }
+.katex:has([display=block]) { padding-block: .6em }
+mtable[columnalign] mtd { text-align: left }
+mtable[columnalign^="right"] mtd:first-child { text-align: right }
+.adjacent { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3.5rem; padding: 1.7rem 0; border-top: 1px solid var(--faint); gap: 1rem }
+.adjacent a { font-weight: 500 }
+.adjacent small { display: block; color: var(--muted); font-weight: normal; margin-bottom: .3em }
+.adjacent a[rel=next] { grid-column: 2; text-align: right }
+#disqus_thread { min-height: 2.75rem; margin-block: 1.5rem 3rem }
+#disqus_thread button { margin: auto; color: var(--accent); font-size: .9rem }
+
+.toc { color: var(--body); font-size: .925rem; overflow-wrap: anywhere }
+.toc h2 { color: var(--ink); font-size: 1em; margin-bottom: .6rem }
+.toc ul ul { padding-left: 1em }
+.toc li a { display: block; padding-block: .25em }
+.toc a[aria-current] { font-weight: 500 }
+.skip-toc { float: right; color: var(--accent); font-size: .875rem }
+@media (width < 42rem) {
+  .toc { border-block: 1px solid var(--faint); padding-block: 1.25rem; margin-bottom: 2rem }
+}
+@media (min-width: 42rem) {
+  /* Keep the text centered until the right margin is too small for the outline. */
+  body:has(.toc) {
+    --rail: min(26vw, 14.5rem);
+    display: grid;
+    grid-template-columns: 100% var(--rail);
+    width: min(var(--measure), 100% - 3rem - var(--rail));
+    margin-right: max(1.5rem + var(--rail), (100% - var(--measure)) / 2);
+  }
+  .masthead, .post-head, main, footer { grid-column: 1; min-width: 0 }
+  .skip-toc { display: none }
+  .toc {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    position: sticky;
+    align-self: start;
+    top: 1.5rem;
+    margin-top: 3rem;
+    padding-left: clamp(1.25rem, 3.25vw, 2.5rem);
+    max-height: calc(100vh - 3rem);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .toc > ul { position: relative; overflow-y: auto; scrollbar-width: thin }
+}
+
+/* Search */
+dialog {
+  width: min(36rem, 100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--faint);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1rem 5rem #1719102e;
+}
+dialog::backdrop { background: #15191859 }
+dialog form { display: flex; gap: 1rem; padding: .6rem 1rem .6rem 1.5rem; align-items: center; border-bottom: 1px solid var(--faint) }
+dialog input:focus { outline: 0 }
+dialog input { flex: 1; min-width: 0 }
+.results { padding: .75rem; max-height: 55vh; overflow-y: auto }
+.results a { display: block; padding: .65rem .75rem; border-radius: .3rem }
+.results a:hover { background: var(--wash) }
+.results small { display: block; color: var(--muted); overflow-wrap: anywhere }
+
+@media (max-width: 52rem) {
+  footer { font-size: .75rem; gap: .75rem }
+  footer > span { width: 100% }
+}
+@media (max-width: 600px) {
+  .masthead { padding: 2.5rem 0 .75rem }
+  .posts { padding-block: 2.5rem }
+  .posts > li + li { margin-top: 3rem }
+  .posts p { font-size: .95rem }
+  .archive { display: block; padding-block: 1.1rem }
+  .archive li { gap: 1rem }
+  .topics { gap: .85rem; font-size: .92rem }
+  .post-head { margin: 2rem 0 }
+  .post-head p { font-size: 1rem }
+  .prose { font-size: 1.05rem; line-height: 1.9 }
+  .prose h2 { font-size: 1.4em }
+  .prose h3 { font-size: 1.18em }
+}
+@media (max-width: 32rem) {
+  .masthead { flex-direction: column; gap: .75rem }
+  .site-nav { margin-right: 0 }
+  .meta:has(.views:not([hidden])) > *::before { content: none }
+}
+@media (max-width: 370px) {
+  body { width: calc(100% - 2.5rem) }
+}
+
+/* Language panes share the blog's title, reading column and outline grid. */
+:root:lang(en) .zh, :root:lang(zh) .en, [hidden] { display: none !important }
+.toc-heading { display: flex; align-items: baseline; gap: .85rem }
+.toc-heading h2 { margin-right: auto }
+.toc-heading .switch-language { color: var(--accent); font-size: .875rem }
+.toc-level-3 { padding-left: 1em }
+.toc-level-4 { padding-left: 2em }
+.prose { margin-bottom: 3rem }
+.prose:lang(en) { line-height: 1.8 }
+.prose :is(h2,h3,h4) { position: relative }
+.prose .section-link {
+  position: absolute; right: 100%; padding-right: .4em;
+  text-decoration: none; font-weight: 400; opacity: 0;
+}
+:is(h2,h3,h4):hover .section-link, .section-link:focus-visible { opacity: 1 }
+.prose pre > code:not([data-lang]) { font-family: var(--mono); white-space: pre }
+.prose video { display: block; max-width: 100%; height: auto; margin-inline: auto }
+.prose img { cursor: inherit }
+.prose a img { cursor: zoom-in }
+.prose details { border-block: 1px solid var(--faint); padding: .6em 0; margin-block: 1.25em }
+.prose summary { cursor: pointer; color: var(--accent); font-weight: 500 }
+.prose details > :not(summary) { margin-block: 1em }
+.prose details pre { max-height: 70vh }
+.prose :is(th,td) { padding: .55em .75em }
+.prose blockquote p + p { margin-top: 1em }
+@media (min-width: 42rem) {
+  #main, .lang-pane { display: contents }
+  .prose { grid-column: 1; min-width: 0 }
+}
+@media print {
+  body:has(.toc) { display: block; margin: 0; width: 100% }
+  .masthead, .toc, footer, .section-link { display: none }
+  details::details-content { content-visibility: visible }
+  h2, h3, h4 { break-after: avoid }
+  figure, tr, pre { break-inside: avoid }
+  .prose pre > code:not([data-lang]) { white-space: pre-wrap }
+}__STYLE__
+  </style>
+  <noscript><style>
+    body:has(.toc), #main, .lang-pane[hidden] { display: block !important }
+    body:has(.toc) { margin: auto; width: min(42rem, 100% - 3rem) }
+    .toc { position: static; max-height: none }
+    .switch-language { display: none }
+  </style></noscript>
+</head>
+<body id="top">
+  <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+  <header class="masthead">
+    <a class="brand" href="https://trinkle23897.github.io/" title="首页">n+e&#39;s blog</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="https://trinkle23897.github.io/archive/" aria-label="Archive" title="Archive"><svg aria-hidden="true" class="box" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M4.5 8.5V19a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg></a>
+      <a href="https://trinkle23897.github.io/tags/" aria-label="Tags" title="Tags"><svg aria-hidden="true" class="tag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7l9 9a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0l-9-9Z"/><circle cx="7.7" cy="7.7" r="1.1"/></svg></a>
+      <a href="https://trinkle23897.github.io/cv/" aria-label="About" title="About"><svg aria-hidden="true" class="person" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.7" r="4"/><path d="M4.5 20c.5-3.8 3.1-5.7 7.5-5.7s7 1.9 7.5 5.7"/></svg></a>
+      <button id="find" aria-label="搜索文章" title="搜索文章 (/)"><svg aria-hidden="true" class="search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      <button id="language" aria-label="切换到中文" title="切换到中文" hidden><svg aria-hidden="true" class="language" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M9 3v3m3 0c-.7 5-3.8 8.7-8.5 11M6 9c1.4 2.8 3.2 4.7 5.5 6M13 21l4.5-11L22 21m-7.5-3.5h6"/></svg></button>
+      <button id="theme" aria-label="夜间模式" title="切换明暗模式"><svg aria-hidden="true" class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.5A9.1 9.1 0 0 1 10.5 3 9.1 9.1 0 1 0 20.9 13.5Z"/></svg><svg aria-hidden="true" class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </nav>
+  </header>
+  <main id="main">
+<!-- article -->
+<article class="lang-pane" id="article-{lang}" lang="{locale}"{hidden}>
+  <header class="post-head">
+    {heading}
+    <div class="meta">
+      <time datetime="{date}">{date:%Y.%m.%d}</time>
+      <a href="https://trinkle23897.github.io/tag/ai/" rel="tag">AI</a>
+      <span>{read_time}</span>
+      <span class="views" hidden><span data-count="page_pv"></span> {views}</span>
+    </div>
+  </header>
+  <nav class="toc" aria-labelledby="contents-{lang}">
+    <div class="toc-heading">
+      <h2 id="contents-{lang}">{contents}</h2>
+      <a class="skip-toc" href="#{lang}-body">{skip}</a>
+      {switch}
+    </div>
+    <ul>
+{items}
+    </ul>
+  </nav>
+  <div class="prose" id="{lang}-body">
+{body}
+  </div>
+</article>
+<!-- article -->
+  </main>
+  <footer>
+    <span>Copyleft 0202 · n+e&#39;s blog
+      <span class="views" hidden><span data-count="site_uv"></span> <span class="zh">位访客</span><span class="en">visitors</span> · <span data-count="site_pv"></span> <span class="zh">次浏览</span><span class="en">views</span></span>
+    </span>
+    <a href="https://github.com/Trinkle23897">GitHub</a>
+    <a href="https://www.facebook.com/trinkle23897">Facebook</a>
+    <a href="mailto:trinkle23897@gmail.com"><span class="zh">邮件</span><span class="en">Email</span></a>
+    <a href="https://trinkle23897.github.io/feed.xml">RSS</a>
+    <a href="#top"><span class="zh">回到顶部</span><span class="en">Back to top</span> ↑</a>
+  </footer>
+  <dialog aria-label="搜索文章">
+    <form method="dialog">
+      <svg aria-hidden="true" class="search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input type="text" inputmode="search" placeholder="搜索标题和正文" aria-label="搜索标题和正文" autofocus>
+      <button aria-label="关闭搜索"><svg aria-hidden="true" class="close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </form>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+__EXTRA__
+  <script>
+(() => {
+  const panes = [...document.querySelectorAll('.lang-pane')]
+  const toggle = document.querySelector('#language')
+  const key = '__LANG_KEY__'
+  let current
+
+  function show(pane) {
+    if (pane === current) return
+    if (current) {
+      const previous = current.querySelectorAll('details')
+      pane.querySelectorAll('details').forEach((item, i) => { item.open = !!previous[i]?.open })
+    }
+    current = pane
+    for (const item of panes) item.hidden = item !== pane
+    document.documentElement.lang = pane.lang
+    const en = pane.lang === 'en'
+    document.querySelector('.skip').href = '#' + pane.querySelector('.prose').id
+    toggle.hidden = panes.length < 2
+    toggle.title = toggle.ariaLabel = en ? '切换到中文' : 'Switch to English'
+    document.querySelector('.brand').title = en ? 'Home' : '首页'
+    document.querySelector('.site-nav').ariaLabel = en ? 'Navigation' : '主导航'
+    const find = document.querySelector('#find')
+    find.ariaLabel = document.querySelector('dialog').ariaLabel = en ? 'Search posts' : '搜索文章'
+    find.title = find.ariaLabel + ' (/)'
+    const field = document.querySelector('dialog input')
+    field.ariaLabel = field.placeholder = en ? 'Search titles and text' : '搜索标题和正文'
+    document.querySelector('dialog button').ariaLabel = en ? 'Close search' : '关闭搜索'
+    const theme = document.querySelector('#theme')
+    theme.ariaLabel = en ? 'Dark mode' : '夜间模式'
+    theme.title = en ? 'Switch theme' : '切换明暗模式'
+    if (!toggle.hidden) {
+      try { localStorage.setItem(key, pane.lang.slice(0, 2)) } catch {}
+    }
+  }
+
+  function followHash() {
+    const hash = location.hash.slice(1)
+    let lang = hash.split('-')[0]
+    if (!['zh', 'en'].includes(lang)) {
+      if (current) return
+      try { lang = localStorage.getItem(key) } catch {}
+    }
+    const pane = panes.find(item => item.lang.slice(0, 2) === lang) || panes[0]
+    show(pane)
+    if (hash && hash === lang) window.scrollTo(0, 0)
+    const target = document.getElementById(hash)
+    if (target && pane.contains(target)) {
+      const details = target.closest('details')
+      if (details) details.open = true
+      target.scrollIntoView()
+    }
+  }
+
+  // Heading IDs differ across translations. Match by position in the source.
+  function switchLanguage(event) {
+    event.preventDefault()
+    const other = panes.find(pane => pane !== current)
+    const headings = pane => [...pane.querySelectorAll('.prose :is(h2,h3,h4)[id]')]
+    const old = headings(current)
+    const offset = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2
+    const top = h => h.getBoundingClientRect().top + scrollY - offset
+    const index = old.findLastIndex(h => h.getClientRects().length && top(h) <= scrollY + 1)
+    const start = index < 0 ? 0 : top(old[index])
+    const end = (items, i) => {
+      const next = items.slice(i + 1).find(h => h.getClientRects().length)
+      return next ? top(next) : document.documentElement.scrollHeight
+    }
+    const fraction = (scrollY - start) / Math.max(1, end(old, index) - start)
+    show(other)
+    const translated = headings(other)
+    const target = translated[index]
+    const y = target ? top(target) : 0
+    history.replaceState(null, '', '#' + (target?.id || other.lang.slice(0, 2)))
+    window.scrollTo(0, y + fraction * (end(translated, index) - y))
+  }
+  toggle.onclick = switchLanguage
+  for (const link of document.querySelectorAll('.switch-language')) link.onclick = switchLanguage
+  window.addEventListener('hashchange', followHash)
+  followHash()
+})()  </script>
+  <script>
+const root = document.documentElement
+const themeButton = document.querySelector('#theme')
+themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark')
+themeButton.onclick = () => {
+  const dark = root.dataset.theme !== 'dark'
+  root.dataset.theme = dark ? 'dark' : 'light'
+  themeButton.setAttribute('aria-pressed', dark)
+  try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+}
+
+for (const toc of document.querySelectorAll('.toc > ul')) {
+  const links = [...toc.querySelectorAll('a')]
+  const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+  let current
+  function updateSection(event) {
+    if (!toc.getClientRects().length) return
+    let active
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1) {
+      // Several short sections can share the same scroll position at the end.
+      const target = headings.findIndex(h => h.matches(':target') && h.getBoundingClientRect().top >= 0)
+      active = links[target] ?? links.at(-1)
+    } else {
+      active = links[headings.findLastIndex(h => h.getBoundingClientRect().top <= 90)]
+    }
+    if (current === active && event?.type !== 'resize') return
+    current?.removeAttribute('aria-current')
+    current = active
+    if (!current) return
+    current.setAttribute('aria-current', 'location')
+    if (toc.scrollHeight <= toc.clientHeight) return
+    const top = current.offsetTop
+    if (top < toc.scrollTop || top + current.offsetHeight > toc.scrollTop + toc.clientHeight) {
+      toc.scrollTop = top - toc.clientHeight / 2
+    }
+  }
+  window.addEventListener('scroll', updateSection)
+  window.addEventListener('hashchange', updateSection)
+  window.addEventListener('resize', updateSection)
+  new ResizeObserver(updateSection).observe(toc)
+  updateSection()
+}
+
+const dialog = document.querySelector('dialog')
+const input = dialog.querySelector('input')
+const results = dialog.querySelector('.results')
+const home = document.querySelector('.brand').href
+let posts
+
+function search() {
+  if (!posts) return
+  const query = input.value.trim().toLowerCase()
+  results.replaceChildren()
+  for (const { title, text, url } of posts) {
+    const index = text.toLowerCase().indexOf(query)
+    if (index < 0 && !title.toLowerCase().includes(query)) continue
+    const link = document.createElement('a')
+    link.href = new URL(url, home).href
+    if (root.lang === 'en' && link.hash === '#zh') link.hash = '#en'
+    link.textContent = title
+    if (query && index >= 0) {
+      const excerpt = document.createElement('small')
+      excerpt.textContent = (index > 22 ? '…' : '') + text.slice(Math.max(index - 22, 0), index + query.length + 40)
+      link.append(excerpt)
+    }
+    results.append(link)
+  }
+  if (!results.childElementCount) results.textContent = root.lang === 'en' ? 'No matches' : '没找到匹配的文章'
+  results.scrollTop = 0
+}
+
+async function openSearch() {
+  dialog.showModal()
+  input.select()
+  if (posts) return
+  results.textContent = root.lang === 'en' ? 'Loading posts…' : '正在载入文章…'
+  try {
+    posts = await (await fetch(new URL('index.json', home))).json()
+    search()
+  } catch {
+    results.textContent = root.lang === 'en' ? 'Could not load posts. Try again later.' : '暂时没能载入文章，请稍后重试。'
+  }
+}
+
+document.querySelector('#find').onclick = openSearch
+input.oninput = search
+input.onkeydown = event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault()
+    results.querySelector('a')?.click()
+  }
+}
+dialog.onclick = event => {
+  if (event.target === dialog) dialog.close()
+}
+document.addEventListener('keydown', event => {
+  if (!dialog.open && event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    event.preventDefault()
+    openSearch()
+  }
+})
+
+const thread = document.querySelector('#disqus_thread')
+if (thread) {
+  window.disqus_config = function () {
+    // Use the original extensionless URL to keep existing discussions.
+    this.page.url = document.querySelector('link[rel=canonical]').href.replace(/\/$/, '')
+  }
+
+  function loadComments() {
+    thread.replaceChildren()
+    const embed = document.createElement('script')
+    embed.src = 'https://trinkle.disqus.com/embed.js'
+    embed.onerror = () => {
+      embed.remove()
+      const retry = document.createElement('button')
+      retry.textContent = '评论加载失败，点击重试'
+      retry.onclick = loadComments
+      thread.append(retry)
+    }
+    document.body.append(embed)
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    loadComments()
+  }, { rootMargin: `${window.innerHeight}px 0px` })
+  observer.observe(thread)
+}
+
+  </script>
+  <script type="module">
+// Busuanzi snapshot, 2026-12-25 (Pacific). Vercount started at zero.
+const oldPageViews = {
+  '/cv': 115345,
+  '/posts/application': 44545,
+  '/posts/calc-circle-area-union': 609,
+  '/posts/cmu-1st-year': 12374,
+  '/posts/cmu-2nd-year-part1': 7656,
+  '/posts/cmu-2nd-year-part2': 9543,
+  '/posts/cntt2017-sum': 1005,
+  '/posts/install-ubuntu1804-with-nvidia-gpu': 1768,
+  '/posts/job-application': 16813,
+  '/posts/kdtree': 751,
+  '/posts/my-senior-high-school': 2852,
+  '/posts/oi-slides': 1823,
+  '/posts/summer-intern': 3240,
+  '/posts/thu-1st-year': 6032,
+  '/posts/thu-2nd-year-part1': 3452,
+  '/posts/thu-2nd-year-part2': 2625,
+  '/posts/thu-3rd-year-part1': 2741,
+  '/posts/thu-3rd-year-part2': 4052,
+  '/posts/thu-4th-year': 10628,
+}
+
+const endpoint = 'https://events.vercount.one/api/v2/log'
+
+async function fetchCounts(url, options) {
+  const response = await fetch(url, { referrerPolicy: 'no-referrer', ...options })
+  if (!response.ok) return
+  const { status, data } = await response.json()
+  if (status === 'success') return data
+}
+
+async function recordVisit(url) {
+  const marker = 'vercount_uv=1'
+  const isNewUv = navigator.cookieEnabled && !document.cookie.split('; ').includes(marker)
+  const data = await fetchCounts(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, isNewUv }),
+    keepalive: true,
+  })
+  if (data && isNewUv) document.cookie = `${marker}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`
+  return data
+}
+
+function showCount(element, archived, delta) {
+  const live = Number.isSafeInteger(delta) && delta >= 0
+  if (!archived && !live) return
+  const total = (archived || 0) + (live ? delta : 0)
+  element.textContent = total.toLocaleString('en-US') + (live ? '' : '+')
+  element.parentElement.hidden = false
+}
+
+function observePosts(posts) {
+  // Only the current page records a visit. Read nearby posts without incrementing them.
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      const element = target.querySelector('[data-post]')
+      const path = element.dataset.post
+      fetchCounts(`${endpoint}?url=${encodeURIComponent(location.origin + path)}`)
+        .then(data => showCount(element, oldPageViews[path], data?.page_pv))
+        .catch(() => {})
+    }
+  }, { rootMargin: '240px 0px' })
+  for (const element of posts) observer.observe(element.closest('.meta'))
+}
+
+const canonical = new URL(document.querySelector('link[rel=canonical]').href)
+const path = canonical.pathname.replace(/\/$/, '') || '/'
+const archived = { site_uv: 286525, site_pv: 505117, page_pv: oldPageViews[path] }
+const counters = document.querySelectorAll('[data-count]')
+const posts = document.querySelectorAll('[data-post]')
+
+function display(counts) {
+  for (const element of counters) {
+    const field = element.dataset.count
+    showCount(element, archived[field], counts?.[field])
+  }
+}
+
+display()
+for (const element of posts) showCount(element, oldPageViews[element.dataset.post])
+if (location.origin === canonical.origin) {
+  recordVisit(canonical.origin + path).then(display).catch(() => {})
+  if (posts.length) observePosts(posts)
+}
+
+  </script>
+  <script>
+__SCRIPT__
+  </script>
+</body>
+</html>

@@ -53,7 +53,7 @@ Then run:
 python3 render_learning_beyond_gradient.py
 ```
 
-The renderer reads the English and Chinese Markdown files and rewrites `learning-beyond-gradient.html` in place.
+The renderer reads both Markdown files and rewrites `learning-beyond-gradient.html` in place. The local `site/template.html` comes from the blog's `uv run build.py --article-template` command. It includes the layout, language switcher and counter. The article builds independently. Only the published site records visits, with one count shared by both languages.
 
 ## GitHub Pages
 
