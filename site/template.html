@@ -381,11 +381,9 @@ __EXTRA__
   const panes = [...document.querySelectorAll('.lang-pane')]
   let current
 
-  // Keep the shortcut in the sticky outline once the title scrolls away.
-  const titles = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.closest('article').classList.toggle('reading', !entry.isIntersecting)
-    }
+  // Share the scroll state across translations. A hidden title also reports as offscreen.
+  const title = new IntersectionObserver(entries => {
+    document.documentElement.classList.toggle('reading', !entries.at(-1).isIntersecting)
   })
 
   function show(pane) {
@@ -394,8 +392,10 @@ __EXTRA__
       const previous = current.querySelectorAll('details')
       pane.querySelectorAll('details').forEach((item, i) => { item.open = !!previous[i]?.open })
     }
+    title.disconnect()
     current = pane
     document.documentElement.lang = pane.lang
+    title.observe(pane.querySelector('.post-head'))
     const en = pane.lang === 'en'
     document.querySelector('.skip').href = '#' + pane.querySelector('.prose').id
     const toggle = pane.querySelector('button.switch-language')
@@ -451,7 +451,6 @@ __EXTRA__
     history.replaceState(null, '', '#' + (target?.id || other.lang.slice(0, 2)))
     window.scrollTo(0, y + fraction * (end(translated, index) - y))
   }
-  for (const pane of panes) titles.observe(pane.querySelector('.post-head'))
   for (const link of document.querySelectorAll('.switch-language')) link.onclick = switchLanguage
   window.addEventListener('hashchange', followHash)
   followHash()
