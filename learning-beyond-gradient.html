@@ -410,14 +410,15 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   padding: 18px 0;
   border-bottom: 1px solid var(--faint);
 }
-.github-comment-avatar {
-  width: 42px;
-  height: 42px;
+.github-issue-comments :is(.github-comment-avatar, .github-reply-avatar) {
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--faint);
   background: var(--wash);
   object-fit: cover;
-  margin: 1px 0 0;
+  margin: 0;
 }
 .github-comment-main {
   min-width: 0;
@@ -494,15 +495,6 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   gap: 10px;
   padding: 12px 0 0;
 }
-.github-reply-avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--faint);
-  background: var(--wash);
-  object-fit: cover;
-  margin: 2px 0 0;
-}
 .github-reply-main {
   min-width: 0;
 }
@@ -542,10 +534,8 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   .github-comments-controls { justify-content: flex-start; margin-top: 10px; min-width: 0; }
   .github-comments-new { margin-top: 0; }
   .github-comment { grid-template-columns: 34px 1fr; gap: 10px; }
-  .github-comment-avatar { width: 34px; height: 34px; }
   .github-replies { padding-left: 10px; }
   .github-reply { grid-template-columns: 26px 1fr; gap: 8px; }
-  .github-reply-avatar { width: 26px; height: 26px; }
 }
 
   </style>
