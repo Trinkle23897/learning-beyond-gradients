@@ -715,6 +715,10 @@ python atari/montezuma/heuristic_montezuma_400_policy.py \
 
 期望输出里应该包含 `"score": 400.0` 和 `"env_steps": 1769`。这条是边界案例，不要把它理解成通用 Montezuma 策略。
 
+<nav class="adjacent" aria-label="继续阅读">
+  <a rel="next" href="https://trinkle23897.github.io/beating-neural-nets/#zh"><small>下一篇 →</small> Beating Neural Nets with Code</a>
+</nav>
+
 ## 评论
 
 <div class="github-issue-comments" data-lang="zh" data-repo="Trinkle23897/learning-beyond-gradients" data-issue-url="https://github.com/Trinkle23897/learning-beyond-gradients/issues/new?title=Comment%3A%20Learning%20Beyond%20Gradients"></div>

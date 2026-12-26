@@ -5,6 +5,8 @@ img[src="ig_0c2dd0d2f07176560169fbc256930481969d3c6ba3316d5486.png"] { transitio
 video { background: #0b1020; aspect-ratio: auto 1; }
 video[src^="atari/"] { aspect-ratio: auto 160/210; }
 video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
+.adjacent a { font-size: 1rem; line-height: 1.65; color: var(--ink); text-decoration: none }
+.adjacent a:hover { color: var(--accent) }
 .prose .github-issue-comments {
   margin: 28px 0 12px;
   padding: 0;

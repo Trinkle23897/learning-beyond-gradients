@@ -715,6 +715,10 @@ python atari/montezuma/heuristic_montezuma_400_policy.py \
 
 Expected output should include `"score": 400.0` and `"env_steps": 1769`. This is a boundary case; it should not be read as a general Montezuma policy.
 
+<nav class="adjacent" aria-label="Continue reading">
+  <a rel="next" href="https://trinkle23897.github.io/beating-neural-nets/#en"><small>Next post →</small> Beating Neural Nets with Code</a>
+</nav>
+
 ## Comments
 
 <div class="github-issue-comments" data-lang="en" data-repo="Trinkle23897/learning-beyond-gradients" data-issue-url="https://github.com/Trinkle23897/learning-beyond-gradients/issues/new?title=Comment%3A%20Learning%20Beyond%20Gradients"></div>
