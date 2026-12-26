@@ -252,9 +252,25 @@ dialog input { flex: 1; min-width: 0 }
 
 /* Language panes share the blog's title, reading column and outline grid. */
 :root:lang(en) .zh, :root:lang(zh) .en, [hidden] { display: none !important }
+.post-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center }
+.post-head :is(.back, .meta) { grid-column: 1 / -1 }
+.switch-language { color: var(--accent); white-space: nowrap }
+button.switch-language {
+  display: flex; align-items: center; justify-content: center; gap: .45rem; min-width: 7.25rem;
+  padding-inline: .8rem; border-radius: .5rem; background: var(--wash);
+  font-size: 1.125rem; font-weight: 600;
+}
+.switch-language:hover { text-decoration: underline }
+.lang-pane:only-of-type .switch-language { display: none }
 .toc-heading { display: flex; align-items: baseline; gap: .85rem }
 .toc-heading h2 { margin-right: auto }
-.toc-heading .switch-language { color: var(--accent); font-size: .875rem }
+.toc-heading .switch-language { font-size: 1rem; font-weight: 500; display: none }
+@media (max-width: 28rem) {
+  .post-head { column-gap: .625rem }
+  .post-head h1 { font-size: clamp(1.5rem, 7.5vw, 1.7rem) }
+  button.switch-language { min-width: 5.125rem; padding-inline: .5rem }
+  .switch-language svg { display: none }
+}
 .toc-level-3 { padding-left: 1em }
 .toc-level-4 { padding-left: 2em }
 .prose { margin-bottom: 3rem }
@@ -278,10 +294,12 @@ dialog input { flex: 1; min-width: 0 }
 @media (min-width: 42rem) {
   #main, .lang-pane { display: contents }
   .prose { grid-column: 1; min-width: 0 }
+  .toc-heading .switch-language { display: inline; visibility: hidden }
+  .reading .toc-heading .switch-language { visibility: visible }
 }
 @media print {
   body:has(.toc) { display: block; margin: 0; width: 100% }
-  .masthead, .toc, footer, .section-link { display: none }
+  .masthead, .toc, footer, .section-link, button.switch-language { display: none }
   details::details-content { content-visibility: visible }
   h2, h3, h4 { break-after: avoid }
   figure, tr, pre { break-inside: avoid }
@@ -292,7 +310,7 @@ dialog input { flex: 1; min-width: 0 }
     body:has(.toc), #main, #main .lang-pane { display: block !important }
     body:has(.toc) { margin: auto; width: min(42rem, 100% - 3rem) }
     .toc { position: static; max-height: none }
-    .switch-language { display: none }
+    .switch-language { display: none !important }
   </style></noscript>
 </head>
 <body id="top">
@@ -304,7 +322,6 @@ dialog input { flex: 1; min-width: 0 }
       <a href="https://trinkle23897.github.io/tags/" aria-label="Tags" title="Tags"><svg aria-hidden="true" class="tag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7l9 9a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0l-9-9Z"/><circle cx="7.7" cy="7.7" r="1.1"/></svg></a>
       <a href="https://trinkle23897.github.io/cv/" aria-label="About" title="About"><svg aria-hidden="true" class="person" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.7" r="4"/><path d="M4.5 20c.5-3.8 3.1-5.7 7.5-5.7s7 1.9 7.5 5.7"/></svg></a>
       <button id="find" aria-label="搜索文章" title="搜索文章 (/)"><svg aria-hidden="true" class="search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
-      <button id="language" aria-label="切换到中文" title="切换到中文" hidden><svg aria-hidden="true" class="language" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M9 3v3m3 0c-.7 5-3.8 8.7-8.5 11M6 9c1.4 2.8 3.2 4.7 5.5 6M13 21l4.5-11L22 21m-7.5-3.5h6"/></svg></button>
       <button id="theme" aria-label="夜间模式" title="切换明暗模式"><svg aria-hidden="true" class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.5A9.1 9.1 0 0 1 10.5 3 9.1 9.1 0 1 0 20.9 13.5Z"/></svg><svg aria-hidden="true" class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
     </nav>
   </header>
@@ -313,6 +330,10 @@ dialog input { flex: 1; min-width: 0 }
 <article class="lang-pane {lang}" id="article-{lang}" lang="{locale}">
   <header class="post-head">
     {heading}
+    <button class="switch-language">
+      <svg aria-hidden="true" class="language" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M9 3v3m3 0c-.7 5-3.8 8.7-8.5 11M6 9c1.4 2.8 3.2 4.7 5.5 6M13 21l4.5-11L22 21m-7.5-3.5h6"/></svg>
+      <span class="zh" lang="en">English</span><span class="en" lang="zh-CN">中文</span>
+    </button>
     <div class="meta">
       <time datetime="{date}">{date:%Y.%m.%d}</time>
       <a href="https://trinkle23897.github.io/tag/ai/" rel="tag">AI</a>
@@ -358,8 +379,14 @@ __EXTRA__
   <script>
 (() => {
   const panes = [...document.querySelectorAll('.lang-pane')]
-  const toggle = document.querySelector('#language')
   let current
+
+  // Keep the shortcut in the sticky outline once the title scrolls away.
+  const titles = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.closest('article').classList.toggle('reading', !entry.isIntersecting)
+    }
+  })
 
   function show(pane) {
     if (pane === current) return
@@ -371,7 +398,7 @@ __EXTRA__
     document.documentElement.lang = pane.lang
     const en = pane.lang === 'en'
     document.querySelector('.skip').href = '#' + pane.querySelector('.prose').id
-    toggle.hidden = panes.length < 2
+    const toggle = pane.querySelector('button.switch-language')
     toggle.title = toggle.ariaLabel = en ? '切换到中文' : 'Switch to English'
     document.querySelector('.brand').title = en ? 'Home' : '首页'
     document.querySelector('.site-nav').ariaLabel = en ? 'Navigation' : '主导航'
@@ -416,6 +443,7 @@ __EXTRA__
     }
     const fraction = (scrollY - start) / Math.max(1, end(old, index) - start)
     show(other)
+    other.querySelector(event.currentTarget.tagName + '.switch-language').focus({ preventScroll: true })
     try { localStorage.setItem(languageKey, other.lang.slice(0, 2)) } catch {}
     const translated = headings(other)
     const target = translated[index]
@@ -423,7 +451,7 @@ __EXTRA__
     history.replaceState(null, '', '#' + (target?.id || other.lang.slice(0, 2)))
     window.scrollTo(0, y + fraction * (end(translated, index) - y))
   }
-  toggle.onclick = switchLanguage
+  for (const pane of panes) titles.observe(pane.querySelector('.post-head'))
   for (const link of document.querySelectorAll('.switch-language')) link.onclick = switchLanguage
   window.addEventListener('hashchange', followHash)
   followHash()
