@@ -32,6 +32,19 @@
     try { theme = localStorage.getItem('theme') || localStorage.getItem('learning_beyond_gradient_theme_v1') || theme } catch {}
     document.documentElement.dataset.theme = theme
   </script>
+  <script>
+    // Choose before the first article paints. Only the reader's switch saves a preference.
+    const languageKey = 'blog-language'
+    const linkedLanguage = () => location.hash.match(/^#(zh|en)(?:-|$)/)?.[1]
+    function preferredLanguage() {
+      try {
+        const saved = localStorage.getItem(languageKey)
+        if (saved === 'zh' || saved === 'en') return saved
+      } catch {}
+      return /^zh\b/i.test(navigator.language) ? 'zh' : 'en'
+    }
+    document.documentElement.lang = linkedLanguage() || preferredLanguage()
+  </script>
   <style>
 :root {
   --paper: #fff;
@@ -517,7 +530,7 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
 
   </style>
   <noscript><style>
-    body:has(.toc), #main, .lang-pane[hidden] { display: block !important }
+    body:has(.toc), #main, #main .lang-pane { display: block !important }
     body:has(.toc) { margin: auto; width: min(42rem, 100% - 3rem) }
     .toc { position: static; max-height: none }
     .switch-language { display: none }
@@ -538,7 +551,7 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   </header>
   <main id="main">
 
-<article class="lang-pane" id="article-en" lang="en">
+<article class="lang-pane en" id="article-en" lang="en">
   <header class="post-head">
     <h1>Learning Beyond Gradients</h1>
     <div class="meta">
@@ -1118,7 +1131,7 @@ python mujoco/ant/heuristic_ant.py \
   </div>
 </article>
 
-<article class="lang-pane" id="article-zh" lang="zh-CN" hidden>
+<article class="lang-pane zh" id="article-zh" lang="zh-CN">
   <header class="post-head">
     <h1>Learning Beyond Gradients</h1>
     <div class="meta">
@@ -1722,7 +1735,6 @@ python mujoco/ant/heuristic_ant.py \
 (() => {
   const panes = [...document.querySelectorAll('.lang-pane')]
   const toggle = document.querySelector('#language')
-  const key = 'learning_beyond_gradient_lang_v1'
   let current
 
   function show(pane) {
@@ -1732,7 +1744,6 @@ python mujoco/ant/heuristic_ant.py \
       pane.querySelectorAll('details').forEach((item, i) => { item.open = !!previous[i]?.open })
     }
     current = pane
-    for (const item of panes) item.hidden = item !== pane
     document.documentElement.lang = pane.lang
     const en = pane.lang === 'en'
     document.querySelector('.skip').href = '#' + pane.querySelector('.prose').id
@@ -1749,18 +1760,11 @@ python mujoco/ant/heuristic_ant.py \
     const theme = document.querySelector('#theme')
     theme.ariaLabel = en ? 'Dark mode' : '夜间模式'
     theme.title = en ? 'Switch theme' : '切换明暗模式'
-    if (!toggle.hidden) {
-      try { localStorage.setItem(key, pane.lang.slice(0, 2)) } catch {}
-    }
   }
 
   function followHash() {
     const hash = location.hash.slice(1)
-    let lang = hash.split('-')[0]
-    if (!['zh', 'en'].includes(lang)) {
-      if (current) return
-      try { lang = localStorage.getItem(key) } catch {}
-    }
+    const lang = linkedLanguage() || document.documentElement.lang.slice(0, 2)
     const pane = panes.find(item => item.lang.slice(0, 2) === lang) || panes[0]
     show(pane)
     if (hash && hash === lang) window.scrollTo(0, 0)
@@ -1788,6 +1792,7 @@ python mujoco/ant/heuristic_ant.py \
     }
     const fraction = (scrollY - start) / Math.max(1, end(old, index) - start)
     show(other)
+    try { localStorage.setItem(languageKey, other.lang.slice(0, 2)) } catch {}
     const translated = headings(other)
     const target = translated[index]
     const y = target ? top(target) : 0
@@ -1857,7 +1862,6 @@ function search() {
     if (index < 0 && !title.toLowerCase().includes(query)) continue
     const link = document.createElement('a')
     link.href = new URL(url, home).href
-    if (root.lang === 'en' && link.hash === '#zh') link.hash = '#en'
     link.textContent = title
     if (query && index >= 0) {
       const excerpt = document.createElement('small')

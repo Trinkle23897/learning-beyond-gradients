@@ -136,7 +136,6 @@ def render_article(path: Path, lang: str, layout: str, bilingual: bool) -> str:
     return layout.format(
         lang=lang,
         locale="zh-CN" if zh else "en",
-        hidden=" hidden" if zh and bilingual else "",
         heading=heading,
         date=DATE,
         read_time=read_time,
@@ -182,7 +181,6 @@ def render_page(sources: dict[str, Path], dest: Path, title: str) -> None:
         "TITLE": escape(title),
         "URL": PAGE_URL,
         "LANG": "en" if "en" in sources else "zh-CN",
-        "LANG_KEY": "learning_beyond_gradient_lang_v1",
         "META": social_meta(title),
         "STYLE": (SITE / "comments.css").read_text(),
         "EXTRA": "",
