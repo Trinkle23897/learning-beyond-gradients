@@ -304,7 +304,7 @@ dialog input { flex: 1; min-width: 0 }
       <time datetime="{date}">{date:%Y.%m.%d}</time>
       <a href="https://trinkle23897.github.io/tag/ai/" rel="tag">AI</a>
       <span>{read_time}</span>
-      <span class="views" hidden><span data-count="page_pv"></span> {views}</span>
+      <span class="views" hidden><span data-count="page_pv" data-unit="{views}"></span></span>
     </div>
   </header>
   <nav class="toc" aria-labelledby="contents-{lang}">
@@ -606,6 +606,8 @@ function showCount(element, archived, delta) {
   if (!archived && !live) return
   const total = (archived || 0) + (live ? delta : 0)
   element.textContent = total.toLocaleString('en-US') + (live ? '' : '+')
+  const unit = element.dataset.unit
+  if (unit) element.textContent += ' ' + (unit === 'views' && total === 1 ? 'view' : unit)
   element.parentElement.hidden = false
 }
 
