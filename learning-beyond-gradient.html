@@ -310,6 +310,7 @@ button.switch-language {
 .prose details pre { max-height: 70vh }
 .prose :is(th,td) { padding: .55em .75em }
 .prose blockquote p + p { margin-top: 1em }
+.adjacent ~ .adjacent { margin: 0; padding: 1rem 0 0; border-top: 0 }
 @media (min-width: 42rem) {
   #main, .lang-pane { display: contents }
   .prose { grid-column: 1; min-width: 0 }
@@ -1935,6 +1936,19 @@ document.addEventListener('keydown', event => {
     openSearch()
   }
 })
+
+// Keep the original links available to readers who skip a long discussion.
+for (const comments of document.querySelectorAll('#disqus_thread, .github-issue-comments, .comments')) {
+  const nav = comments.parentElement.querySelector(':scope > .adjacent')
+  if (!nav) continue
+  const bottomNav = nav.cloneNode(true)
+  function updateNav() {
+    if (comments.offsetHeight <= window.innerHeight) bottomNav.remove()
+    else if (!bottomNav.isConnected) comments.after(bottomNav)
+  }
+  new ResizeObserver(updateNav).observe(comments)
+  window.addEventListener('resize', updateNav)
+}
 
 const thread = document.querySelector('#disqus_thread')
 if (thread) {
