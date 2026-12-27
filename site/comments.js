@@ -84,7 +84,7 @@
 
   function headerHtml(container, lang, count) {
     const repo = container.dataset.repo || 'Trinkle23897/learning-beyond-gradients';
-    const issueUrl = container.dataset.issueUrl || `https://github.com/${repo}/issues/new?title=Comment%3A%20Learning%20Beyond%20Gradients`;
+    const issueUrl = `https://github.com/${repo}/issues/new`;
     const text = t(lang);
     return `<div class="github-comments-head">
       <div>
@@ -153,6 +153,7 @@
   function renderIssue(issue, lang) {
     const text = t(lang);
     const user = issue.user && issue.user.login ? issue.user.login : 'github-user';
+    const title = issue.title === `Comment: ${document.title}` ? '' : issue.title;
     const body = issueBody(issue);
     const replies = Number(issue.comments) || 0;
     const avatarUrl = issue.user && issue.user.avatar_url ? issue.user.avatar_url : '';
@@ -165,7 +166,7 @@
           <span>#${issue.number}</span>
           <span>${escapeHtml(formatDate(issue.created_at, lang))}</span>
         </div>
-        <h3 class="github-comment-title"><a href="${escapeHtml(issue.html_url)}">${escapeHtml(issue.title)}</a></h3>
+        ${title ? `<h3 class="github-comment-title"><a href="${escapeHtml(issue.html_url)}">${escapeHtml(title)}</a></h3>` : ''}
         ${body ? `<div class="github-comment-body">${linkify(body)}</div>` : ''}
         <div class="github-comment-actions">
           <a href="${escapeHtml(issue.html_url)}#new_comment_field">${escapeHtml(text.reply)}</a>
