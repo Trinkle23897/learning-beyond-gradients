@@ -134,7 +134,6 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   color: var(--ink);
   font-size: 0.92em;
   line-height: 1.55;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .github-comment-actions {
@@ -196,7 +195,6 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   color: var(--ink);
   font-size: 0.88em;
   line-height: 1.52;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .github-replies-error {

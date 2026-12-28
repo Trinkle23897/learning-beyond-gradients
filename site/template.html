@@ -291,6 +291,8 @@ button.switch-language {
 .prose details pre { max-height: 70vh }
 .prose :is(th,td) { padding: .55em .75em }
 .prose blockquote p + p { margin-top: 1em }
+.comment-body > * + * { margin-top: .65em }
+.comment-body img { margin-block: .65em }
 .adjacent ~ .adjacent { margin: 0; padding: 1rem 0 0; border-top: 0 }
 @media (min-width: 42rem) {
   #main, .lang-pane { display: contents }
@@ -694,6 +696,70 @@ if (location.origin === canonical.origin) {
 
   </script>
   <script>
+const commentTags = new Set('p br strong em del blockquote ul ol li code pre table thead tbody tr th td'.split(' '))
+
+// Let GitHub parse Markdown, then copy only the formatting and URLs we display.
+function renderCommentBody(item, className) {
+  const body = document.createElement('div')
+  body.className = 'comment-body'
+  if (className) body.classList.add(className)
+  if (!item.body_html) {
+    body.textContent = item.body
+    return body
+  }
+
+  const template = document.createElement('template')
+  template.innerHTML = item.body_html
+  const attachments = [...item.body.matchAll(/https:\/\/github\.com\/user-attachments\/assets\/([\da-f-]{36})/gi)]
+
+  function copy(source, parent) {
+    for (const node of source.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        parent.append(node.data)
+        continue
+      }
+      const tag = node.localName
+      if (!tag || ['script', 'style', 'svg'].includes(tag)) continue
+      if (tag === 'img') {
+        const src = node.getAttribute('src') || ''
+        if (!/^https:\/\//i.test(src)) {
+          parent.append(node.alt || '')
+          continue
+        }
+        // GitHub's signed preview can expire before readers reach a lazy image.
+        const url = attachments.find(([, id]) => src.includes(id))?.[0] || src
+        const link = document.createElement('a')
+        link.href = url
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer nofollow ugc'
+        const image = document.createElement('img')
+        image.alt = node.alt || ''
+        image.loading = 'lazy'
+        image.referrerPolicy = 'no-referrer'
+        const width = node.getAttribute('width')
+        if (/^[1-9]\d{0,3}$/.test(width)) image.width = Number(width)
+        image.src = url
+        link.append(image)
+        parent.append(link)
+      } else if (tag === 'a' && !node.querySelector('img') && /^https?:\/\//i.test(node.getAttribute('href'))) {
+        const link = document.createElement('a')
+        link.href = node.getAttribute('href')
+        link.rel = 'nofollow ugc'
+        copy(node, link)
+        parent.append(link)
+      } else if (commentTags.has(tag)) {
+        const child = document.createElement(tag)
+        copy(node, child)
+        parent.append(child)
+      } else {
+        copy(node, parent)
+      }
+    }
+  }
+
+  copy(template.content, body)
+  return body
+}
 __SCRIPT__
   </script>
 </body>

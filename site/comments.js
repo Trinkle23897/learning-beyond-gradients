@@ -47,13 +47,6 @@
       .replaceAll("'", '&#39;');
   }
 
-  function linkify(text) {
-    return escapeHtml(text).replace(
-      /(https?:\/\/[^\s<]+)/g,
-      '<a href="$1">$1</a>'
-    );
-  }
-
   function formatDate(value, lang) {
     try {
       return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en', {
@@ -64,16 +57,6 @@
     } catch (_) {
       return value ? value.slice(0, 10) : '';
     }
-  }
-
-  function issueBody(issue) {
-    const body = (issue.body || '').trim();
-    return body;
-  }
-
-  function threadBody(comment) {
-    const body = (comment.body || '').trim();
-    return body;
   }
 
   function countLabel(count, lang) {
@@ -122,7 +105,6 @@
     const user = comment.user && comment.user.login ? comment.user.login : 'github-user';
     const avatarUrl = comment.user && comment.user.avatar_url ? comment.user.avatar_url : '';
     const userUrl = comment.user && comment.user.html_url ? comment.user.html_url : comment.html_url;
-    const body = threadBody(comment);
     return `<div class="github-reply">
       ${avatarUrl ? `<img class="github-reply-avatar" src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(user)} avatar" loading="lazy">` : '<div class="github-reply-avatar" aria-hidden="true"></div>'}
       <div class="github-reply-main">
@@ -131,7 +113,7 @@
           <span>${escapeHtml(formatDate(comment.created_at, lang))}</span>
           <a href="${escapeHtml(comment.html_url)}">${escapeHtml(text.replyLink)}</a>
         </div>
-        ${body ? `<div class="github-reply-body">${linkify(body)}</div>` : ''}
+        ${comment.body?.trim() ? renderCommentBody(comment, 'github-reply-body').outerHTML : ''}
       </div>
     </div>`;
   }
@@ -154,7 +136,6 @@
     const text = t(lang);
     const user = issue.user && issue.user.login ? issue.user.login : 'github-user';
     const title = issue.title === `Comment: ${document.title}` ? '' : issue.title;
-    const body = issueBody(issue);
     const replies = Number(issue.comments) || 0;
     const avatarUrl = issue.user && issue.user.avatar_url ? issue.user.avatar_url : '';
     const userUrl = issue.user && issue.user.html_url ? issue.user.html_url : issue.html_url;
@@ -167,7 +148,7 @@
           <span>${escapeHtml(formatDate(issue.created_at, lang))}</span>
         </div>
         ${title ? `<h3 class="github-comment-title"><a href="${escapeHtml(issue.html_url)}">${escapeHtml(title)}</a></h3>` : ''}
-        ${body ? `<div class="github-comment-body">${linkify(body)}</div>` : ''}
+        ${issue.body?.trim() ? renderCommentBody(issue, 'github-comment-body').outerHTML : ''}
         <div class="github-comment-actions">
           <a href="${escapeHtml(issue.html_url)}#new_comment_field">${escapeHtml(text.reply)}</a>
           <a href="${escapeHtml(issue.html_url)}">${escapeHtml(text.viewThread)}</a>
@@ -197,7 +178,7 @@
   function fetchJson(url) {
     return fetch(url, {
       headers: {
-        Accept: 'application/vnd.github+json',
+        Accept: 'application/vnd.github.full+json',
         'X-GitHub-Api-Version': '2022-11-28',
       },
     }).then((response) => {
