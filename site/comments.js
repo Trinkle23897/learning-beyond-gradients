@@ -11,6 +11,7 @@
       empty: 'No issues yet. Open one to start the thread.',
       error: 'Could not load GitHub issues right now.',
       reply: 'Reply',
+      reactions: 'Reactions',
       viewThread: 'View thread',
       replyLink: 'permalink',
       powered: 'Powered by GitHub Issues',
@@ -25,6 +26,7 @@
       empty: '还没有 issue。开一个就会出现在这里。',
       error: '现在没能加载 GitHub Issues。',
       reply: '回复',
+      reactions: '表情反应',
       viewThread: '查看讨论',
       replyLink: '链接',
       powered: '由 GitHub Issues 驱动',
@@ -100,6 +102,24 @@
     return count === 1 ? '1 reply' : `${count} ${text.replies}`;
   }
 
+  const reactionTypes = [
+    ['+1', '👍'], ['-1', '👎'], ['laugh', '😄'], ['hooray', '🎉'],
+    ['confused', '😕'], ['heart', '❤️'], ['rocket', '🚀'], ['eyes', '👀'],
+  ];
+
+  function renderReactions(reactions, lang) {
+    if (!reactions) return '';
+    const badges = [];
+    for (const [key, emoji] of reactionTypes) {
+      const count = reactions[key];
+      if (Number.isSafeInteger(count) && count > 0) {
+        badges.push(`<span>${emoji} ${count}</span>`);
+      }
+    }
+    if (!badges.length) return '';
+    return `<div class="github-reactions" role="group" aria-label="${t(lang).reactions}">${badges.join('')}</div>`;
+  }
+
   function renderReply(comment, lang) {
     const text = t(lang);
     const user = comment.user && comment.user.login ? comment.user.login : 'github-user';
@@ -114,6 +134,7 @@
           <a href="${escapeHtml(comment.html_url)}">${escapeHtml(text.replyLink)}</a>
         </div>
         ${comment.body?.trim() ? renderCommentBody(comment, 'github-reply-body').outerHTML : ''}
+        ${renderReactions(comment.reactions, lang)}
       </div>
     </div>`;
   }
@@ -149,6 +170,7 @@
         </div>
         ${title ? `<h3 class="github-comment-title"><a href="${escapeHtml(issue.html_url)}">${escapeHtml(title)}</a></h3>` : ''}
         ${issue.body?.trim() ? renderCommentBody(issue, 'github-comment-body').outerHTML : ''}
+        ${renderReactions(issue.reactions, lang)}
         <div class="github-comment-actions">
           <a href="${escapeHtml(issue.html_url)}#new_comment_field">${escapeHtml(text.reply)}</a>
           <a href="${escapeHtml(issue.html_url)}">${escapeHtml(text.viewThread)}</a>

@@ -136,6 +136,22 @@ video[src^="vizdoom/"] { aspect-ratio: auto 1200/360; }
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+.github-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .5rem;
+}
+.github-reactions span {
+  padding: .1rem .5rem;
+  border: 1px solid var(--faint);
+  border-radius: 1rem;
+  background: var(--wash);
+  color: var(--ink);
+  font-size: .82rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
 .github-comment-actions {
   display: flex;
   flex-wrap: wrap;
