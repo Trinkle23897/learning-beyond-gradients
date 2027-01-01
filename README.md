@@ -82,6 +82,7 @@ The article appendix contains reproduction commands for several representative r
 ## Community Efforts
 
 - [HL-ImageNet](https://github.com/xisen-w/hl-imagenet) explores Heuristic Learning in symbolic visual classification, using a non-neural code pipeline to test how far code-based heuristic updates can go on a constrained ImageNet-style perception task. The project is intended as a perception-domain boundary case for HL: train-only optimization over symbolic code can still become a memorizer, so the central problem becomes reusable visual representation and generalization rather than fitting alone.
+- [RallyTrace](https://github.com/simonsysun/rallytrace) uses heuristic learning to refine a 491-line C++ shuttlecock tracker. On 23 badminton matches, it scored 86.34 F1 within four pixels, compared with 88.45 for MS-TrackNetV3.
 - [Open Heuristic Lab](https://github.com/AidenNovak/open-heuristic-lab) tests Heuristic Learning Sim2Real transfer on a physical SO-ARM101 6-DOF robot arm with a fixed three-camera homography rig and zero neural weights. Pure NumPy/OpenCV policies refined in a MuJoCo twin (diagnosing a 33.7 mm hollow-cavity air-grasp gap and low-torque STS3215 jaw slip) transfer directly to hardware across U-slot insertion and foam-letter rearrangement (`JEPA`, `ACP`, and a 10-trial blind `PA` series with autonomous robot resets scoring 9/10 passes at 56.58 s median, uncut failure trial included), while exposing a read-only live camera API and MuJoCo-gated hardware queue at [lab.aidenovak.com](https://lab.aidenovak.com).
 
 ## Runtime Notes
