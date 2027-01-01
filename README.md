@@ -82,6 +82,7 @@ The article appendix contains reproduction commands for several representative r
 ## Community Efforts
 
 - [HL-ImageNet](https://github.com/xisen-w/hl-imagenet) explores Heuristic Learning in symbolic visual classification, using a non-neural code pipeline to test how far code-based heuristic updates can go on a constrained ImageNet-style perception task. The project is intended as a perception-domain boundary case for HL: train-only optimization over symbolic code can still become a memorizer, so the central problem becomes reusable visual representation and generalization rather than fitting alone.
+- [RallyTrace](https://github.com/simonsysun/rallytrace) uses heuristic learning to refine a 491-line C++ shuttlecock tracker. On 23 badminton matches, it scored 86.34 F1 within four pixels, compared with 88.45 for MS-TrackNetV3.
 
 ## Runtime Notes
 
